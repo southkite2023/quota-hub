@@ -103,5 +103,20 @@
       "releaseUrl": "https://github.com/southkite2023/quota-hub/releases/tag/v3.4.0",
       "url": "https://yuashie.cn/downloads/astracct/v3.4.0/Astracct-Linux-3.4.0-x86_64.tar.gz"
     }
-  ]
+  ],
+  "follow_up_verification": {
+    "date": "2026-11-30",
+    "source_commit": "cb81cb6",
+    "checks": [
+      "All eight website mirror files match recorded release sizes and SHA-256.",
+      "Both tar bundles contain the expected ELF machine (x86_64=62, aarch64=183) and Flutter GTK runtime.",
+      "Flutter analyze: no issues.",
+      "Three Linux desktop behavior regression tests passed on macOS using the existing 26.5 SDK."
+    ],
+    "limitations": [
+      "No local Linux desktop runtime available; no new native Linux launch performed.",
+      "Real account sign-in, Secret Service integration, desktop-specific tray behavior and long-running refresh remain unverified."
+    ],
+    "build_environment_note": "The default macOS SDK resolution selected 27.0, which the installed linker cannot parse. A task-scoped xcrun wrapper selected the existing 26.5 SDK; no system or application code was changed."
+  }
 }
